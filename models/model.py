@@ -252,6 +252,10 @@ class MLLMInContext(PreTrainedModel):
                 self.mllm_backbone.gradient_checkpointing_enable(
                     {"use_reentrant": False}
                 )
+                if config.compile_blocks:
+                    for module in self.mllm_backbone.modules():
+                        if getattr(module, "gradient_checkpointing", False):
+                            module._gradient_checkpointing_func = compiled_checkpoint
             except:
                 pass
             if not isinstance(self.connector, nn.Identity):
