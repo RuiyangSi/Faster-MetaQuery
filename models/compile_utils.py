@@ -37,7 +37,24 @@ def compile_with_fallback(fn, **compile_kwargs):
     if not hasattr(torch, "compile"):
         return fn
 
-    compiled = torch.compile(fn, **compile_kwargs)
+    compiled = {}
+
+    def get_compiled():
+        # Coordinate-descent tuning of the generated kernels' launch configurations
+        # (block sizes, number of warps) makes the normalization and reduction kernels
+        # noticeably faster. The configuration it picks depends on benchmark timings,
+        # so it is not used when deterministic algorithms are requested.
+        tuned = not torch.are_deterministic_algorithms_enabled()
+        if tuned not in compiled:
+            kwargs = dict(compile_kwargs)
+            if tuned:
+                kwargs["options"] = {
+                    **kwargs.get("options", {}),
+                    "coordinate_descent_tuning": True,
+                }
+            compiled[tuned] = torch.compile(fn, **kwargs)
+        return compiled[tuned]
+
     use_compiled = True
 
     @functools.wraps(fn)
@@ -46,7 +63,7 @@ def compile_with_fallback(fn, **compile_kwargs):
         if use_compiled:
             try:
                 with _compile_config():
-                    return compiled(*args, **kwargs)
+                    return get_compiled()(*args, **kwargs)
             except Exception as exc:
                 use_compiled = False
                 logger.warning(
