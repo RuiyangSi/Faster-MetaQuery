@@ -22,6 +22,7 @@ import PIL
 from tqdm import tqdm
 
 from models.model import MLLMInContextConfig, MLLMInContext
+from models.compile_utils import compile_with_fallback
 from diffusers.training_utils import (
     compute_density_for_timestep_sampling,
     compute_loss_weighting_for_sd3,
@@ -44,6 +45,7 @@ class MetaQueryConfig(MLLMInContextConfig):
         num_metaqueries: int = 64,
         modules_to_freeze: tuple[str] = (),
         modules_to_unfreeze: tuple[str] = (),
+        compile_vae_encoder: bool = True,
         **kwargs,
     ):
         super().__init__(**kwargs)
@@ -60,6 +62,7 @@ class MetaQueryConfig(MLLMInContextConfig):
         self.num_metaqueries = num_metaqueries
         self.modules_to_freeze = modules_to_freeze
         self.modules_to_unfreeze = modules_to_unfreeze
+        self.compile_vae_encoder = compile_vae_encoder
 
 
 class MetaQuery(PreTrainedModel):
@@ -79,6 +82,14 @@ class MetaQuery(PreTrainedModel):
                 self.vae = AutoencoderKL.from_pretrained(config.vae_id)
             except:
                 self.vae = AutoencoderKL.from_pretrained(config.vae_id, subfolder="vae")
+
+        if config.compile_vae_encoder:
+            # The VAE encoder is frozen and runs on fixed-size images, so it compiles once.
+            # Fusing its channel-wise RMSNorms and residual adds removes most of its memory
+            # traffic (eager runs them as many strided fp32 passes over full-resolution maps).
+            self.vae.encoder.forward = compile_with_fallback(
+                self.vae.encoder.forward, dynamic=False
+            )
 
         if self.loss_type == "flow":
             self.noise_scheduler = FlowMatchEulerDiscreteScheduler.from_pretrained(
