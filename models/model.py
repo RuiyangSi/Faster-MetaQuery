@@ -258,6 +258,8 @@ class MLLMInContext(PreTrainedModel):
                 for module in self.connector:
                     if isinstance(module, Qwen2Encoder):
                         module.gradient_checkpointing_enable({"use_reentrant": False})
+                        if config.compile_blocks:
+                            module._gradient_checkpointing_func = compiled_checkpoint
             if config.compile_blocks and isinstance(
                 self.transformer, SanaTransformer2DModel
             ):
