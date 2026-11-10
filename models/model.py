@@ -535,21 +535,20 @@ class MLLMInContext(PreTrainedModel):
             raise ValueError(f"Unsupported model: {self.mllm_type}")
 
         if self.tokenizer.num_metaqueries > 0:
-            # Get positions for all sequences in batch at once
-            boi_pos = torch.where(input_ids == self.boi_token_id)[1]
-            eoi_pos = torch.where(input_ids == self.eoi_token_id)[1]
-
-            # Create mask for selecting tokens between BOI and EOI
-            batch_size, seq_len = input_ids.shape
-            indices = torch.arange(seq_len, device=input_ids.device)[None, :].expand(
-                batch_size, -1
+            # The tokenizer puts exactly `num_metaqueries` tokens between <begin_of_img>
+            # and <end_of_img> in every prompt. Gather them from each row's
+            # <begin_of_img> position, found on the device: selecting them with
+            # `torch.where` and a boolean mask synchronizes with the host several
+            # times per batch.
+            boi_pos = (input_ids == self.boi_token_id).int().argmax(dim=1)
+            offsets = torch.arange(
+                1, self.tokenizer.num_metaqueries + 1, device=input_ids.device
             )
-            mask = (indices > boi_pos[:, None]) & (indices < eoi_pos[:, None])
-
-            prompt_embeds = prompt_embeds[mask].view(
-                batch_size, -1, prompt_embeds.size(-1)
+            index = boi_pos[:, None] + offsets[None, :]
+            prompt_embeds = prompt_embeds.gather(
+                1, index[..., None].expand(-1, -1, prompt_embeds.size(-1))
             )
-            attention_mask = attention_mask[mask].view(batch_size, -1)
+            attention_mask = attention_mask.gather(1, index)
         return self.connector(prompt_embeds), attention_mask
 
     def forward(self, x, timestep, prompt_embeds=None, attention_mask=None):
