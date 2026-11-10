@@ -138,7 +138,9 @@ class MetaQuery(PreTrainedModel):
         sigmas = self.noise_scheduler.sigmas.to(device=device, dtype=dtype)
         schedule_timesteps = self.noise_scheduler.timesteps.to(device)
         timesteps = timesteps.to(device)
-        step_indices = [(schedule_timesteps == t).nonzero().item() for t in timesteps]
+        # Index of each timestep in the schedule, found on the device: looking them up
+        # one by one with `.nonzero().item()` synchronizes with the GPU once per sample.
+        step_indices = (schedule_timesteps[None] == timesteps[:, None]).int().argmax(dim=1)
 
         sigma = sigmas[step_indices].flatten()
         while len(sigma.shape) < n_dim:
