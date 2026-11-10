@@ -97,6 +97,20 @@ def compiled_checkpoint(function, *args, **kwargs):
     return _compiled_checkpoint(function, *args, **kwargs)
 
 
+def compiled_checkpoint_causal_lm(function, hidden_states, attention_mask, *args):
+    """`compiled_checkpoint` for transformers decoder layers called without a mask.
+
+    The layer would decide `is_causal` from the query length itself; with a sequence
+    length that changes between batches, torch.compile traces that length symbolically
+    and cannot pass the resulting symbolic bool to SDPA, so the whole layer would fall
+    back to eager. Without a mask a decoder layer over a prompt is causal; say so.
+    """
+    kwargs = {}
+    if attention_mask is None and hidden_states.shape[1] > 1:
+        kwargs["is_causal"] = True
+    return compiled_checkpoint(function, hidden_states, attention_mask, *args, **kwargs)
+
+
 def compiled_checkpoint_cudnn_attention(function, *args, **kwargs):
     """`compiled_checkpoint` preferring cuDNN attention. Only for layers that always see
     the same shapes: cuDNN builds an execution plan per shape, which costs more than it
@@ -104,6 +118,21 @@ def compiled_checkpoint_cudnn_attention(function, *args, **kwargs):
     """
     with _sdpa_backends():
         return compiled_checkpoint(function, *args, **kwargs)
+
+
+def _move_padding_right(input_ids, attention_mask):
+    """Rotate each row so that the padding of left-padded rows comes last.
+
+    Returns the rotated `input_ids` and `attention_mask` and the position ids of the
+    rotated tokens in the original (left-padded) rows, which are what the model would
+    have used: positions count from the start of the padded row. Right-padded rows
+    are left as they are.
+    """
+    seq_len = input_ids.shape[1]
+    first_token = attention_mask.int().argmax(dim=1, keepdim=True)
+    positions = torch.arange(seq_len, device=input_ids.device)[None]
+    index = (positions + first_token) % seq_len
+    return input_ids.gather(1, index), attention_mask.gather(1, index), index
 
 
 class MLLMInContextConfig(PretrainedConfig):
@@ -313,7 +342,9 @@ class MLLMInContext(PreTrainedModel):
                 if config.compile_blocks:
                     for module in self.mllm_backbone.modules():
                         if getattr(module, "gradient_checkpointing", False):
-                            module._gradient_checkpointing_func = compiled_checkpoint
+                            module._gradient_checkpointing_func = (
+                                compiled_checkpoint_causal_lm
+                            )
             except:
                 pass
             if not isinstance(self.connector, nn.Identity):
@@ -463,7 +494,25 @@ class MLLMInContext(PreTrainedModel):
     def encode_condition(
         self, input_ids, attention_mask, pixel_values, image_sizes, **kwargs
     ):
-        if self.mllm_type == "llavaov":
+        if (
+            self.mllm_type == "llavaov"
+            and pixel_values is None
+            and attention_mask is not None
+        ):
+            # Text-only prompts are left-padded. Rotate each row so that its padding comes
+            # last and keep every token's original position: each prompt token then
+            # attends to exactly the tokens it attended to under the padding mask, with
+            # plain causal attention. Without a mask, SDPA runs its causal flash kernel
+            # instead of the much slower masked memory-efficient one. Padding outputs are
+            # never used (only the MetaQuery tokens are read below).
+            input_ids, attention_mask, position_ids = _move_padding_right(
+                input_ids, attention_mask
+            )
+            prompt_embeds = self.mllm_backbone(
+                input_ids=input_ids,
+                position_ids=position_ids,
+            ).logits
+        elif self.mllm_type == "llavaov":
             prompt_embeds = self.mllm_backbone(
                 input_ids=input_ids,
                 pixel_values=pixel_values,
