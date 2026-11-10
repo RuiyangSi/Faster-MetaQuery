@@ -162,6 +162,20 @@ class MetaQueryTrainer(Trainer):
 
         return self.accelerator.prepare(eval_dataloader)
 
+    def _prepare_input(self, data: Union[torch.Tensor, Any]) -> Union[torch.Tensor, Any]:
+        # With DeepSpeed, the Trainer moves floating-point inputs with
+        # `data.to(device=..., dtype=bf16)`, which casts the whole image batch on the
+        # CPU and then copies it from pageable memory, blocking the training loop.
+        # Copy the (pinned) batch first and cast on the GPU: same values, no stall.
+        if (
+            isinstance(data, torch.Tensor)
+            and self.is_deepspeed_enabled
+            and torch.is_floating_point(data)
+        ):
+            dtype = self.accelerator.state.deepspeed_plugin.hf_ds_config.dtype()
+            return data.to(device=self.args.device, non_blocking=True).to(dtype)
+        return super()._prepare_input(data)
+
     def log_images(self, logs: Dict[str, float]) -> None:
         logs["step"] = self.state.global_step
         self.control = self.callback_handler.on_log(
