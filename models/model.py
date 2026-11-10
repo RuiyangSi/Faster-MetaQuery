@@ -4,6 +4,7 @@
 # This source code is licensed under the license found in the
 # LICENSE file in the root directory of this source tree.
 
+import functools
 import math
 from typing import List
 
@@ -26,7 +27,30 @@ from models.transformer_encoder import Qwen2Encoder
 from models.compile_utils import compile_with_fallback
 
 
+# Ops whose outputs selective checkpointing keeps instead of recomputing: the linear
+# layers' GEMMs and attention, which dominate the cost of the recomputation, while the
+# cheap elementwise and normalization ops are still recomputed. Convolution outputs
+# (Sana's Mix-FFN expands to 4x width) are recomputed too, to bound the extra memory.
+_CHECKPOINT_SAVED_OPS = {
+    torch.ops.aten.mm.default,
+    torch.ops.aten.addmm.default,
+    torch.ops.aten._scaled_dot_product_efficient_attention.default,
+    torch.ops.aten._scaled_dot_product_flash_attention.default,
+}
+
+
+def _save_matmuls_policy(ctx, op, *args, **kwargs):
+    if op in _CHECKPOINT_SAVED_OPS:
+        return torch.utils.checkpoint.CheckpointPolicy.MUST_SAVE
+    return torch.utils.checkpoint.CheckpointPolicy.PREFER_RECOMPUTE
+
+
 def _checkpoint(function, *args, **kwargs):
+    if hasattr(torch.utils.checkpoint, "create_selective_checkpoint_contexts"):
+        kwargs["context_fn"] = functools.partial(
+            torch.utils.checkpoint.create_selective_checkpoint_contexts,
+            _save_matmuls_policy,
+        )
     return torch.utils.checkpoint.checkpoint(
         function, *args, use_reentrant=False, **kwargs
     )
