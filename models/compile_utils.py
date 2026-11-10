@@ -4,12 +4,26 @@
 # This source code is licensed under the license found in the
 # LICENSE file in the root directory of this source tree.
 
+import contextlib
 import functools
 import logging
 
 import torch
 
 logger = logging.getLogger(__name__)
+
+
+def _compile_config():
+    # AOTAutograd's CUDA-graph-safe RNG functionalization (on by default since
+    # PyTorch 2.6) seeds fresh generator states from the CPU generator the first time
+    # a graph with a random op runs (SDPA counts as one), which shifts every later
+    # random draw of the training loop compared to eager. We do not use CUDA graphs;
+    # the non-graph-safe path saves and restores the CUDA RNG state around
+    # recomputation, as eager checkpointing does, and draws nothing.
+    functorch_config = getattr(torch._functorch, "config", None)
+    if hasattr(functorch_config, "graphsafe_rng_functionalization"):
+        return functorch_config.patch(graphsafe_rng_functionalization=False)
+    return contextlib.nullcontext()
 
 
 def compile_with_fallback(fn, **compile_kwargs):
@@ -31,7 +45,8 @@ def compile_with_fallback(fn, **compile_kwargs):
         nonlocal use_compiled
         if use_compiled:
             try:
-                return compiled(*args, **kwargs)
+                with _compile_config():
+                    return compiled(*args, **kwargs)
             except Exception as exc:
                 use_compiled = False
                 logger.warning(

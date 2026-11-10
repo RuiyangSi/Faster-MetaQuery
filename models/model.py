@@ -8,6 +8,7 @@ import math
 from typing import List
 
 import torch
+import torch.utils.checkpoint
 from torch import nn
 from torchvision import transforms as v2
 
@@ -22,6 +23,29 @@ from diffusers.models.normalization import RMSNorm
 from diffusers import SanaTransformer2DModel, UNet2DConditionModel
 
 from models.transformer_encoder import Qwen2Encoder
+from models.compile_utils import compile_with_fallback
+
+
+def _checkpoint(function, *args, **kwargs):
+    return torch.utils.checkpoint.checkpoint(
+        function, *args, use_reentrant=False, **kwargs
+    )
+
+
+_compiled_checkpoint = compile_with_fallback(_checkpoint)
+
+
+def compiled_checkpoint(function, *args, **kwargs):
+    """Non-reentrant activation checkpointing of `function`, compiled together with
+    the checkpoint so that the recomputation in the backward pass also runs the fused
+    kernels (a compiled layer inside an eager checkpoint is recomputed eagerly).
+    """
+    # transformers passes `layer.__call__`, a new bound method on every call; pass the
+    # layer itself so that all layers of a model share one compiled graph.
+    module = getattr(function, "__self__", None)
+    if isinstance(module, nn.Module) and function == module.__call__:
+        function = module
+    return _compiled_checkpoint(function, *args, **kwargs)
 
 
 class MLLMInContextConfig(PretrainedConfig):
@@ -38,6 +62,7 @@ class MLLMInContextConfig(PretrainedConfig):
         max_input_text_tokens: int = 256,
         connector_num_hidden_layers: int = 24,
         system_prompt: str = "You will be given an image or its caption. Please describe the content of the image in detail in your own words.",
+        compile_blocks: bool = True,
         **kwargs,
     ):
         super().__init__()
@@ -50,6 +75,7 @@ class MLLMInContextConfig(PretrainedConfig):
         self.max_input_text_tokens = max_input_text_tokens
         self.connector_num_hidden_layers = connector_num_hidden_layers
         self.system_prompt = system_prompt
+        self.compile_blocks = compile_blocks
 
 
 class MLLMInContext(PreTrainedModel):
@@ -232,7 +258,12 @@ class MLLMInContext(PreTrainedModel):
                 for module in self.connector:
                     if isinstance(module, Qwen2Encoder):
                         module.gradient_checkpointing_enable({"use_reentrant": False})
-            self.transformer.enable_gradient_checkpointing()
+            if config.compile_blocks and isinstance(
+                self.transformer, SanaTransformer2DModel
+            ):
+                self.transformer.enable_gradient_checkpointing(compiled_checkpoint)
+            else:
+                self.transformer.enable_gradient_checkpointing()
 
     def get_tokenizer(self):
         return self.tokenizer
