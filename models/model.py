@@ -4,6 +4,7 @@
 # This source code is licensed under the license found in the
 # LICENSE file in the root directory of this source tree.
 
+import contextlib
 import functools
 import math
 from typing import List
@@ -37,6 +38,8 @@ _CHECKPOINT_SAVED_OPS = {
     torch.ops.aten._scaled_dot_product_efficient_attention.default,
     torch.ops.aten._scaled_dot_product_flash_attention.default,
 }
+if hasattr(torch.ops.aten, "_scaled_dot_product_cudnn_attention"):
+    _CHECKPOINT_SAVED_OPS.add(torch.ops.aten._scaled_dot_product_cudnn_attention.default)
 
 
 def _save_matmuls_policy(ctx, op, *args, **kwargs):
@@ -59,6 +62,28 @@ def _checkpoint(function, *args, **kwargs):
 _compiled_checkpoint = compile_with_fallback(_checkpoint)
 
 
+def _sdpa_backends():
+    # Prefer cuDNN's fused attention: on recent GPUs it is several times faster than
+    # the memory-efficient kernel that masked SDPA otherwise falls back to (Sana's
+    # cross-attention, the MLLM). PyTorch skips it by itself where it does not apply,
+    # including under `torch.use_deterministic_algorithms`, and then takes the next
+    # backend in this order.
+    try:
+        from torch.nn.attention import SDPBackend, sdpa_kernel
+
+        return sdpa_kernel(
+            [
+                SDPBackend.CUDNN_ATTENTION,
+                SDPBackend.FLASH_ATTENTION,
+                SDPBackend.EFFICIENT_ATTENTION,
+                SDPBackend.MATH,
+            ],
+            set_priority=True,
+        )
+    except (ImportError, AttributeError, TypeError):
+        return contextlib.nullcontext()
+
+
 def compiled_checkpoint(function, *args, **kwargs):
     """Non-reentrant activation checkpointing of `function`, compiled together with
     the checkpoint so that the recomputation in the backward pass also runs the fused
@@ -70,6 +95,15 @@ def compiled_checkpoint(function, *args, **kwargs):
     if isinstance(module, nn.Module) and function == module.__call__:
         function = module
     return _compiled_checkpoint(function, *args, **kwargs)
+
+
+def compiled_checkpoint_cudnn_attention(function, *args, **kwargs):
+    """`compiled_checkpoint` preferring cuDNN attention. Only for layers that always see
+    the same shapes: cuDNN builds an execution plan per shape, which costs more than it
+    saves when the sequence length changes every batch (the MLLM's prompts).
+    """
+    with _sdpa_backends():
+        return compiled_checkpoint(function, *args, **kwargs)
 
 
 class MLLMInContextConfig(PretrainedConfig):
@@ -287,11 +321,15 @@ class MLLMInContext(PreTrainedModel):
                     if isinstance(module, Qwen2Encoder):
                         module.gradient_checkpointing_enable({"use_reentrant": False})
                         if config.compile_blocks:
-                            module._gradient_checkpointing_func = compiled_checkpoint
+                            module._gradient_checkpointing_func = (
+                                compiled_checkpoint_cudnn_attention
+                            )
             if config.compile_blocks and isinstance(
                 self.transformer, SanaTransformer2DModel
             ):
-                self.transformer.enable_gradient_checkpointing(compiled_checkpoint)
+                self.transformer.enable_gradient_checkpointing(
+                    compiled_checkpoint_cudnn_attention
+                )
             else:
                 self.transformer.enable_gradient_checkpointing()
 
