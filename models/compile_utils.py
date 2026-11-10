@@ -35,7 +35,13 @@ def compile_with_fallback(fn, **compile_kwargs):
     whether the compiled path is available, never on the caller.
     """
     if not hasattr(torch, "compile"):
-        return fn
+
+        @functools.wraps(fn)
+        def eager(*args, **kwargs):
+            return fn(*args, **kwargs)
+
+        eager.uses_compiled = lambda: False
+        return eager
 
     compiled = {}
 
@@ -72,4 +78,5 @@ def compile_with_fallback(fn, **compile_kwargs):
                 )
         return fn(*args, **kwargs)
 
+    wrapper.uses_compiled = lambda: use_compiled
     return wrapper

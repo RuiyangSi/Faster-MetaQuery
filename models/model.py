@@ -48,8 +48,20 @@ def _save_matmuls_policy(ctx, op, *args, **kwargs):
     return torch.utils.checkpoint.CheckpointPolicy.PREFER_RECOMPUTE
 
 
+def _is_compiling():
+    is_compiling = getattr(getattr(torch, "compiler", None), "is_compiling", None)
+    return is_compiling is not None and is_compiling()
+
+
 def _checkpoint(function, *args, **kwargs):
-    if hasattr(torch.utils.checkpoint, "create_selective_checkpoint_contexts"):
+    # Selective checkpointing only inside the compiled graph, where the saved ops are
+    # fixed when tracing. Run eagerly (compilation unavailable), the recomputation
+    # happens in the backward pass, outside the caller's SDPA backend selection, and
+    # could pick another attention op than the one saved; the eager fallback keeps
+    # plain checkpointing.
+    if _is_compiling() and hasattr(
+        torch.utils.checkpoint, "create_selective_checkpoint_contexts"
+    ):
         kwargs["context_fn"] = functools.partial(
             torch.utils.checkpoint.create_selective_checkpoint_contexts,
             _save_matmuls_policy,
@@ -116,6 +128,8 @@ def compiled_checkpoint_cudnn_attention(function, *args, **kwargs):
     the same shapes: cuDNN builds an execution plan per shape, which costs more than it
     saves when the sequence length changes every batch (the MLLM's prompts).
     """
+    if not _compiled_checkpoint.uses_compiled():
+        return compiled_checkpoint(function, *args, **kwargs)
     with _sdpa_backends():
         return compiled_checkpoint(function, *args, **kwargs)
 
