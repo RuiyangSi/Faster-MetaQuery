@@ -1,0 +1,686 @@
+{
+ "schema": "numerics-record@1",
+ "adapter": "metaquery",
+ "case": {
+  "name": "train",
+  "seed": 42,
+  "steps": 2,
+  "phase": "train"
+ },
+ "golden": false,
+ "rank": 0,
+ "world_size": 2,
+ "torch": "2.9.1+cu130",
+ "sync": {
+  "mq": "replicated",
+  "master": "local"
+ },
+ "sketch_dim": 4096,
+ "steps": [
+  {
+   "step": 0,
+   "phase": "train",
+   "rng_before": "f820e67d896379f32531a8d7",
+   "rng_after": "78d03584c2c9e9c550b2348f",
+   "counters": {
+    "forward/mq": 4,
+    "optimizer_step/adamw": 2
+   },
+   "invariants": {
+    "epoch": 0.006349206349206349,
+    "global_step": 1,
+    "grad_accum": 4,
+    "per_device_train_batch_size": 64,
+    "lr/adamw#0/group0": 0.0,
+    "lr/adamw#1/group0": 0.0
+   },
+   "math_mode": {
+    "matmul.allow_tf32": true,
+    "cudnn.allow_tf32": true,
+    "float32_matmul_precision": "high",
+    "matmul.fp16_reduced_precision_reduction": true,
+    "matmul.bf16_reduced_precision_reduction": true,
+    "sdp.flash": true,
+    "sdp.mem_efficient": true,
+    "sdp.math": true,
+    "cudnn.deterministic": true,
+    "deterministic_algorithms": true
+   },
+   "dtype_traced": false,
+   "tensors": {
+    "buffer/mq.model.connector.0.rotary_emb.inv_freq": {
+     "kind": "buffer",
+     "dtype": "bfloat16",
+     "shape": [
+      32
+     ],
+     "sha256": "088cb93d6aba3fe7764548f88649c910c8be4118330651c79a1ebcfde098be54",
+     "norm": 1.5118539926244359,
+     "finite": true,
+     "stored": "full"
+    },
+    "buffer/mq.model.mllm_backbone.language_model.model.rotary_emb.inv_freq": {
+     "kind": "buffer",
+     "dtype": "bfloat16",
+     "shape": [
+      32
+     ],
+     "sha256": "890fd1ed9ab8af53a961b34e9c4cb6f0343e9bb64b31256307985f7720905753",
+     "norm": 1.3144715873109882,
+     "finite": true,
+     "stored": "full"
+    },
+    "buffer/mq.model.mllm_backbone.vision_tower.vision_model.embeddings.position_ids": {
+     "kind": "buffer",
+     "dtype": "int64",
+     "shape": [
+      1,
+      729
+     ],
+     "sha256": "70dde75944e21d87142565b41896d3a1277621ff614ad8b51c8648aacd8bbe75",
+     "norm": null,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/adamw#0/master.group0": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1027944352
+     ],
+     "sha256": "fce897a142238934dff9805ddcfb3bc0ce8a720b17d8870ac8a9620066c4a779",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/adamw#1/master.group1": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      404400
+     ],
+     "sha256": "a8d5b697be802eadaaf0c15c32dec9d64c4ac931b145510a21de960923d89066",
+     "norm": 0.0,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/adamw#0/master.group0": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1027944352
+     ],
+     "sha256": "e8933a51def7426e0be49621e88c2c667c858bdc392e12460a047daf7baf92c4",
+     "norm": 0.2902956496151048,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/adamw#1/master.group1": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      404400
+     ],
+     "sha256": "7e7c927545a872185ddd73e6d65a8a3e5bcaa3c38ba34e92b393330b9631bcbf",
+     "norm": 0.04612313439690934,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "loss/mb0": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "b0ca931c437449ad29c8c1b3b187022245dfef5c5323210477b8b3aca89c3a5c",
+     "norm": 1.1789395809173584,
+     "finite": true,
+     "stored": "full"
+    },
+    "loss/mb1": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "d2b73242f09ec5464490d5cfff11c22df52da1aaf86d8bea3532bdd42b4c487e",
+     "norm": 1.1214299201965332,
+     "finite": true,
+     "stored": "full"
+    },
+    "loss/mb2": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "a665034f853fe318ed8e908787a1101e29f6647a4803578702a4a69623f4e8dc",
+     "norm": 1.1160309314727783,
+     "finite": true,
+     "stored": "full"
+    },
+    "loss/mb3": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "1920eeb03153333d9f64b0ce89034706f1877ca899e02ed85475cdc17ed1b844",
+     "norm": 1.1292535066604614,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/adamw/master.group0/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1027944352
+     ],
+     "sha256": "ee173d3ff8714f9ef6d317a816084c40d1ae0a92be782770632d22383b43c2eb",
+     "norm": 0.02902956531776472,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/adamw/master.group0/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1027944352
+     ],
+     "sha256": "ca148ac1f87de755fd42f627ab77da968decdd4a1fbd0b41c7d8246267dbd6ee",
+     "norm": 0.0004097967331902593,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/adamw/master.group0/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+     "norm": 1.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/adamw/master.group1/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      404400
+     ],
+     "sha256": "08b39a921e34d983d4f41ea702846ae71d6fe2b9336efd435c80350c53c59c47",
+     "norm": 0.004612313519332874,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/adamw/master.group1/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      404400
+     ],
+     "sha256": "d7dcb7cc39ab08bc912ddedf540abcde491d74e5175b83ee278529c12e96674c",
+     "norm": 4.318428267813657e-06,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/adamw/master.group1/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+     "norm": 1.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "out/mq.model.connector#0": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      256,
+      2304
+     ],
+     "sha256": "ef455e30b6c3e81566fe0fb6d6c4141c4d55165f1c0c9646b0eebc544f57ff92",
+     "norm": 14399.733329289915,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.connector#1": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      256,
+      2304
+     ],
+     "sha256": "0af8b8fb88e40d707c7d934d85f2bc85700c2d48766e2b4ba53883ddbd03de7b",
+     "norm": 14399.662640439947,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.connector#2": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      256,
+      2304
+     ],
+     "sha256": "b2d8c0afe418b564e955f8a6cdd99d45d6a06cb006b5312cc5da3ac584bd64b6",
+     "norm": 14399.72771589301,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.connector#3": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      256,
+      2304
+     ],
+     "sha256": "f7cb5d26fca4ebd99aea3c974f79c262cf8be09adf61c65fcb521a572a73512d",
+     "norm": 14399.67550859607,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.transformer#0": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      32,
+      16,
+      16
+     ],
+     "sha256": "681935ec941eb5f134effddda10ab3523e10324bf880890819ef328a4576263c",
+     "norm": 628.37932289027,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.transformer#1": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      32,
+      16,
+      16
+     ],
+     "sha256": "a79edc4e6cd85a906ea1cedbbd9f191bcb2a373bbc4a2098c7b249d23051a150",
+     "norm": 652.1569590548776,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.transformer#2": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      32,
+      16,
+      16
+     ],
+     "sha256": "e211e5627f20d476d36389ee6a022fdac398fdde93eb525bf641052a66191294",
+     "norm": 644.8786487990794,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.transformer#3": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      32,
+      16,
+      16
+     ],
+     "sha256": "4aa320bff1dc277fb521a07ddde0db6836ce51e70dc4311263673a51099ad25d",
+     "norm": 660.0428029424907,
+     "finite": true,
+     "stored": "sketch"
+    }
+   },
+   "xrank_equal": {
+    "buffer/mq.model.connector.0.rotary_emb.inv_freq": true,
+    "buffer/mq.model.mllm_backbone.language_model.model.rotary_emb.inv_freq": true,
+    "buffer/mq.model.mllm_backbone.vision_tower.vision_model.embeddings.position_ids": true,
+    "delta/adamw#0/master.group0": true,
+    "delta/adamw#1/master.group1": true,
+    "grad/adamw#0/master.group0": false,
+    "grad/adamw#1/master.group1": false,
+    "optim/adamw/master.group0/exp_avg": false,
+    "optim/adamw/master.group0/exp_avg_sq": false,
+    "optim/adamw/master.group0/step": true,
+    "optim/adamw/master.group1/exp_avg": false,
+    "optim/adamw/master.group1/exp_avg_sq": false,
+    "optim/adamw/master.group1/step": true
+   }
+  },
+  {
+   "step": 1,
+   "phase": "train",
+   "rng_before": "78d03584c2c9e9c550b2348f",
+   "rng_after": "37f75e07475db251a3e98faa",
+   "counters": {
+    "forward/mq": 4,
+    "optimizer_step/adamw": 2
+   },
+   "invariants": {
+    "epoch": 0.012698412698412698,
+    "global_step": 2,
+    "grad_accum": 4,
+    "per_device_train_batch_size": 64,
+    "lr/adamw#2/group0": 2e-08,
+    "lr/adamw#3/group0": 2e-08
+   },
+   "math_mode": {
+    "matmul.allow_tf32": true,
+    "cudnn.allow_tf32": true,
+    "float32_matmul_precision": "high",
+    "matmul.fp16_reduced_precision_reduction": true,
+    "matmul.bf16_reduced_precision_reduction": true,
+    "sdp.flash": true,
+    "sdp.mem_efficient": true,
+    "sdp.math": true,
+    "cudnn.deterministic": true,
+    "deterministic_algorithms": true
+   },
+   "dtype_traced": false,
+   "tensors": {
+    "buffer/mq.model.connector.0.rotary_emb.inv_freq": {
+     "kind": "buffer",
+     "dtype": "bfloat16",
+     "shape": [
+      32
+     ],
+     "sha256": "088cb93d6aba3fe7764548f88649c910c8be4118330651c79a1ebcfde098be54",
+     "norm": 1.5118539926244359,
+     "finite": true,
+     "stored": "full"
+    },
+    "buffer/mq.model.mllm_backbone.language_model.model.rotary_emb.inv_freq": {
+     "kind": "buffer",
+     "dtype": "bfloat16",
+     "shape": [
+      32
+     ],
+     "sha256": "890fd1ed9ab8af53a961b34e9c4cb6f0343e9bb64b31256307985f7720905753",
+     "norm": 1.3144715873109882,
+     "finite": true,
+     "stored": "full"
+    },
+    "buffer/mq.model.mllm_backbone.vision_tower.vision_model.embeddings.position_ids": {
+     "kind": "buffer",
+     "dtype": "int64",
+     "shape": [
+      1,
+      729
+     ],
+     "sha256": "70dde75944e21d87142565b41896d3a1277621ff614ad8b51c8648aacd8bbe75",
+     "norm": null,
+     "finite": true,
+     "stored": "full"
+    },
+    "delta/adamw#2/master.group0": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      1027944352
+     ],
+     "sha256": "0d74c887c16aa6a72f5095a45ac2ae34df36fc9c9fc77ce064b1b76c10ff0567",
+     "norm": 0.00041172517096230876,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "delta/adamw#3/master.group1": {
+     "kind": "delta",
+     "dtype": "float32",
+     "shape": [
+      404400
+     ],
+     "sha256": "2fcc62496a1e01a9c765a6e6069a9240c3572ac1d5c6286057cabf5e4ccf3cbf",
+     "norm": 9.73498865198795e-06,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/adamw#2/master.group0": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      1027944352
+     ],
+     "sha256": "4925246a0c0f0862219f19a76fe65c85eababfba47bd8853ea1c1b48a2a8378f",
+     "norm": 0.3513716300376453,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "grad/adamw#3/master.group1": {
+     "kind": "grad",
+     "dtype": "float32",
+     "shape": [
+      404400
+     ],
+     "sha256": "6aa3fdb8c30df29e3d0e94d9a6f10de95ba62bcebd41663cd4358337bc65e27b",
+     "norm": 0.08047772848424921,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "loss/mb0": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "9c16cfe20b2dd7c0bce3ea4b1dd0bb727cd15797722672ff699561346cf39443",
+     "norm": 1.115556001663208,
+     "finite": true,
+     "stored": "full"
+    },
+    "loss/mb1": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "f05b5a8b16e519f052d78f16ed1cb36d33044f18aa6ebba12ac6e0bb2156daeb",
+     "norm": 1.2008724212646484,
+     "finite": true,
+     "stored": "full"
+    },
+    "loss/mb2": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "2e7c4e5f3281a96e8cb2bc4f16070c0450650b7e318a2b35b127c882e6c6f1a1",
+     "norm": 1.144057273864746,
+     "finite": true,
+     "stored": "full"
+    },
+    "loss/mb3": {
+     "kind": "loss",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "fe836e65e9d312f29a003a521e7d7ad00946b81b59a83f23434b840b9ea3b15c",
+     "norm": 1.1207791566848755,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/adamw/master.group0/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1027944352
+     ],
+     "sha256": "2e134f54c73feb241ff7f1b794b052871566e1cf109af414f75c9565f4d9a114",
+     "norm": 0.0516676404571932,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/adamw/master.group0/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      1027944352
+     ],
+     "sha256": "f52db003891467d57cb956b5d5a613dc78ff2b4358d80981f702b3013720c004",
+     "norm": 0.0007114433077664954,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/adamw/master.group0/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d",
+     "norm": 2.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "optim/adamw/master.group1/exp_avg": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      404400
+     ],
+     "sha256": "c935c997d2e90b8890432c47d7674374861f794c1cfe66c913d86bd008cab587",
+     "norm": 0.010436647450270689,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/adamw/master.group1/exp_avg_sq": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [
+      404400
+     ],
+     "sha256": "2d6cb55c45c759b7e91bdb2ca117315e0e07441cfd3e3f6c9d0639b387f5934c",
+     "norm": 1.5145130472081476e-05,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "optim/adamw/master.group1/step": {
+     "kind": "optim",
+     "dtype": "float32",
+     "shape": [],
+     "sha256": "d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d",
+     "norm": 2.0,
+     "finite": true,
+     "stored": "full"
+    },
+    "out/mq.model.connector#4": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      256,
+      2304
+     ],
+     "sha256": "1be8e3560237d8914e7ad7aa18281e46a839759d246f245b8d1d8c829bff3e37",
+     "norm": 14399.692171472838,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.connector#5": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      256,
+      2304
+     ],
+     "sha256": "0a49722816e19dadd69d13c5a3d5fb1d2e55c9efb8ce96dc7fb936aa861e5515",
+     "norm": 14399.674754239564,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.connector#6": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      256,
+      2304
+     ],
+     "sha256": "ae64bfdb83a2a514bc4d9908194f24f8a3240a1f1735fb4ffa01f4f0082fe23f",
+     "norm": 14399.665189434678,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.connector#7": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      256,
+      2304
+     ],
+     "sha256": "4b544f4dba6630dca56cd496cb94324d5766ac7516c48c9eb49d557ab82fa22e",
+     "norm": 14399.70634400631,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.transformer#4": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      32,
+      16,
+      16
+     ],
+     "sha256": "1c775e3eb351d9824614f5e2af99ff801cffba97374987ac7e8772e7326ee663",
+     "norm": 640.1663535196768,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.transformer#5": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      32,
+      16,
+      16
+     ],
+     "sha256": "67226533f4eb4edde3014327a0556724f36de9655f4cd906003aefa5cd493c4e",
+     "norm": 639.3440338764079,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.transformer#6": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      32,
+      16,
+      16
+     ],
+     "sha256": "c5b654a989ab4f8b68f09755e46eec015983a90b0ed53247e7b9a072f2a1ce93",
+     "norm": 627.4826149993427,
+     "finite": true,
+     "stored": "sketch"
+    },
+    "out/mq.model.transformer#7": {
+     "kind": "out",
+     "dtype": "bfloat16",
+     "shape": [
+      64,
+      32,
+      16,
+      16
+     ],
+     "sha256": "38b3bea52a42376f490fe6689e7a471869176bac4c2d89d48cfc7dba45ecbec1",
+     "norm": 616.3580290049321,
+     "finite": true,
+     "stored": "sketch"
+    }
+   },
+   "xrank_equal": {
+    "buffer/mq.model.connector.0.rotary_emb.inv_freq": true,
+    "buffer/mq.model.mllm_backbone.language_model.model.rotary_emb.inv_freq": true,
+    "buffer/mq.model.mllm_backbone.vision_tower.vision_model.embeddings.position_ids": true,
+    "delta/adamw#2/master.group0": false,
+    "delta/adamw#3/master.group1": false,
+    "grad/adamw#2/master.group0": false,
+    "grad/adamw#3/master.group1": false,
+    "optim/adamw/master.group0/exp_avg": false,
+    "optim/adamw/master.group0/exp_avg_sq": false,
+    "optim/adamw/master.group0/step": true,
+    "optim/adamw/master.group1/exp_avg": false,
+    "optim/adamw/master.group1/exp_avg_sq": false,
+    "optim/adamw/master.group1/step": true
+   }
+  }
+ ],
+ "dtype_ops": null
+}

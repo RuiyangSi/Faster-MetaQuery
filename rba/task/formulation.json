@@ -1,0 +1,248 @@
+{
+ "inputs": {
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00000-of-00032.arrow": {
+   "kind": "stat",
+   "value": "504145080:1794296975582027312"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00001-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "40150814273d901383927c036ea903f3734122deeb44710348518721f7a11e8f"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00002-of-00032.arrow": {
+   "kind": "stat",
+   "value": "502378128:1794296975581989474"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00003-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "dcca292bd5b868d8cfcfc0b093e3ce7c865773215cb1302db16f63e978f10229"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00004-of-00032.arrow": {
+   "kind": "stat",
+   "value": "506387320:1794296976188422638"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00005-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "dc967dedb05f3cd826411406248abab8efb58ff0f8fa0294dfaa4dad4fc227d7"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00006-of-00032.arrow": {
+   "kind": "stat",
+   "value": "509570024:1794296975581999125"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00007-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "a324c7a46e831d4c2496066fbb17f30886356f4156eacb0189bf0ef416c0d6ae"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00008-of-00032.arrow": {
+   "kind": "stat",
+   "value": "509756640:1794296975787186041"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00009-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "e672d94d1aacf13d72101fc049bf608d204b788797059dc8e5129f072b2e5dd7"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00010-of-00032.arrow": {
+   "kind": "stat",
+   "value": "505340864:1794296975581917358"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00011-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "76cd607e06c3d7675549090b49382b82b77d1f1cf515a4980f7d2e8bc3728eff"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00012-of-00032.arrow": {
+   "kind": "stat",
+   "value": "507298992:1794296975581926237"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00013-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "9e433898962ff1f319dfdc72bec29c073de28386db0d11de4e8fa50d649495b4"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00014-of-00032.arrow": {
+   "kind": "stat",
+   "value": "504983528:1794296975795072829"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00015-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "5a461bf51d3f6fbff924c6c38c707faad86804b5106f412dd75689b7332983bb"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00016-of-00032.arrow": {
+   "kind": "stat",
+   "value": "508399824:1794296975954753812"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00017-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "37bf3a96f31588dfa8644527035a8fe5972d6507c7adab469194168204d656b8"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00018-of-00032.arrow": {
+   "kind": "stat",
+   "value": "503660192:1794296975581964523"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00019-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "263c1cf15a324a7a29c409e24b8b36b7b52b1a9040f6231095d4bccb612e5894"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00020-of-00032.arrow": {
+   "kind": "stat",
+   "value": "500296240:1794296975581982655"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00021-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "572c21e79fb0a7d626cd9c4b66ce3fd692d834a9041f9ff9cb330c2baad69d07"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00022-of-00032.arrow": {
+   "kind": "stat",
+   "value": "506511208:1794296975660976726"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00023-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "29a266f87141346694efe13d121a2963d486bd259f441030e02b7f007476024e"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00024-of-00032.arrow": {
+   "kind": "stat",
+   "value": "505899528:1794296975581912689"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00025-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "f6ba227781a8ba30bb4ef4cc533d97432d02a5dfb04a08ae60073ea8cbfc56ee"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00026-of-00032.arrow": {
+   "kind": "stat",
+   "value": "503757616:1794296975947244711"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00027-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "624bde19321735d41a48a08e36bb5c30d3726dcc94eb859b3503ddbdfa574f0a"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00028-of-00032.arrow": {
+   "kind": "stat",
+   "value": "502808528:1794296975581996573"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00029-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "10c017733c554f988d9428d9ceb79ae7c2fd1b3343a94d3610ba6b95d1d22076"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00030-of-00032.arrow": {
+   "kind": "stat",
+   "value": "506011288:1794296975582021899"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/cc12m-wds-train-00031-of-00032.arrow": {
+   "kind": "sha256",
+   "value": "d96b79a59cf0d4fdfe47af78da5585c2e4dacafd0e4027b347ffb337ecdfe441"
+  },
+  "$ASSETS/data/cache/pixparse___cc12m-wds/default/0.0.0/a356213bbfc54f589ad9bef82571a079c1c49200abd0f5c790186c21c877a496/dataset_info.json": {
+   "kind": "sha256",
+   "value": "36b340df1c12446e543fbdbfbb65482c5d145beb3f3c8399587a8ccb2962d7e5"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/.gitattributes": {
+   "kind": "sha256",
+   "value": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/README.md": {
+   "kind": "sha256",
+   "value": "830de4a95f6a5db4cbdd01ab1fee40d6d4f2fb4973774a06d8376d4ffd666e89"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/added_tokens.json": {
+   "kind": "sha256",
+   "value": "33e0fb93dadacb864bd2f2e8441e147daa2baceb67f94d3ef5283b495572cea0"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/chat_template.json": {
+   "kind": "sha256",
+   "value": "2466d1704df30f0067f28d8e30e0190a1bf74e5b430942697af974d162a056bd"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/config.json": {
+   "kind": "sha256",
+   "value": "839a4fba0bd6949f0db22d4f840935cb0318f6ac28b29c9ce1a5b15735a4a740"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/generation_config.json": {
+   "kind": "sha256",
+   "value": "89dc53229f50b59570b6852056dafeac8116c458f1a748bff491b6d4d24d3b51"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/merges.txt": {
+   "kind": "sha256",
+   "value": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/model.safetensors": {
+   "kind": "stat",
+   "value": "1787445680:1794296027053087922"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/preprocessor_config.json": {
+   "kind": "sha256",
+   "value": "3644c108b9f0fa53e62ff422a9be6639642f0e64dab4a71f961c7911d4386384"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/processor_config.json": {
+   "kind": "sha256",
+   "value": "04e9899e93f2a412c94e153cab4081457c9a44defb3b2c0b9df673d42c42cdd0"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/special_tokens_map.json": {
+   "kind": "sha256",
+   "value": "f4f79e08d97f4d1c87f8d89264f525c8789da3b73b3bb55d1e12f692f41a7b1b"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/tokenizer.json": {
+   "kind": "sha256",
+   "value": "3c0ce3213b50ff38d8aa1e91136a2d2cb142a3f569246170872e439cb2a29d15"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/tokenizer_config.json": {
+   "kind": "sha256",
+   "value": "494a5592a446535be00acc531ccf7a53fd6c6c392c122d444c389160261572e0"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/video_preprocessor_config.json": {
+   "kind": "sha256",
+   "value": "0ea9b672282b78353960b6069a521ed496a9f07c033e1e3362bff669234caa8d"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/video_processor/preprocessor_config.json": {
+   "kind": "sha256",
+   "value": "1e71b2e75b90ddf696692529485b4a75fd54ecd4bbc03e2cc7be4af032875765"
+  },
+  "$ASSETS/hf/hub/models--llava-hf--llava-onevision-qwen2-0.5b-ov-hf/snapshots/74dd0bf867a4cda7950c17663794267c60cf4b40/vocab.json": {
+   "kind": "sha256",
+   "value": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "$ASSETS/hf/hub/models--Efficient-Large-Model--Sana_1600M_512px_diffusers/snapshots/3cd2e03a6210b8acc4390e8ffcd76e6e3b899e57/model_index.json": {
+   "kind": "sha256",
+   "value": "5692423f50e7908bec51264ad39e5a9b7566970600f6089a0a40759524f5569b"
+  },
+  "$ASSETS/hf/hub/models--Efficient-Large-Model--Sana_1600M_512px_diffusers/snapshots/3cd2e03a6210b8acc4390e8ffcd76e6e3b899e57/scheduler/scheduler_config.json": {
+   "kind": "sha256",
+   "value": "70e8603120cc387316aa3bc7f08cb2872f6b6eb6eff6f25df1b88b6b76389e81"
+  },
+  "$ASSETS/hf/hub/models--Efficient-Large-Model--Sana_1600M_512px_diffusers/snapshots/3cd2e03a6210b8acc4390e8ffcd76e6e3b899e57/transformer/config.json": {
+   "kind": "sha256",
+   "value": "1b85f5bad11133c2b25814daca148aa8bf891d49877a80d596963de0089b21db"
+  },
+  "$ASSETS/hf/hub/models--Efficient-Large-Model--Sana_1600M_512px_diffusers/snapshots/3cd2e03a6210b8acc4390e8ffcd76e6e3b899e57/transformer/diffusion_pytorch_model.safetensors": {
+   "kind": "stat",
+   "value": "6417896768:1794297285380196066"
+  },
+  "$ASSETS/hf/hub/models--Efficient-Large-Model--Sana_1600M_512px_diffusers/snapshots/3cd2e03a6210b8acc4390e8ffcd76e6e3b899e57/vae/config.json": {
+   "kind": "sha256",
+   "value": "4e5669aa03caa77615b73b21c9347c384cb11124a9590683e32a510df0176eb4"
+  },
+  "$ASSETS/hf/hub/models--Efficient-Large-Model--Sana_1600M_512px_diffusers/snapshots/3cd2e03a6210b8acc4390e8ffcd76e6e3b899e57/vae/diffusion_pytorch_model.safetensors": {
+   "kind": "stat",
+   "value": "1249044836:1794296069156327025"
+  },
+  "$ASSETS/env.freeze.txt": {
+   "kind": "sha256",
+   "value": "07e8c47bce59b5f8be1824cb53eda30cd69d31942eea2cfbdd1176a70111de8e"
+  }
+ },
+ "task": "metaquery",
+ "upstream": "https://github.com/facebookresearch/metaquery",
+ "reference_commit": "a44e6e20edf25469a8160a244411950f5e4dcd25",
+ "workload": "README training command, configs/llavaov0p5_sana.yaml; 2 GPUs x 64 images, gradient accumulation 4 (global batch 512 as upstream on 8 GPUs); DeepSpeed ZeRO-1 bf16, TF32",
+ "fixture": "pixparse/cc12m-wds shards 0000-0015 (80,656 samples), offline datasets cache $ASSETS/data/cache",
+ "weights": {
+  "llava-hf/llava-onevision-qwen2-0.5b-ov-hf": "74dd0bf867a4cda7950c17663794267c60cf4b40",
+  "Efficient-Large-Model/Sana_1600M_512px_diffusers": "3cd2e03a6210b8acc4390e8ffcd76e6e3b899e57 (transformer shards merged into one safetensors, same tensors)"
+ },
+ "environment": "python 3.11, torch 2.9.1+cu130, transformers 4.49.0, deepspeed 0.17.1, accelerate 1.7.0, diffusers 0.35.2, datasets 2.21.0, numpy 1.26.4 ($ASSETS/env.freeze.txt)",
+ "owner_decisions": {
+  "date": "2026-11-10",
+  "target_speedup": 2.0,
+  "minimum_speedup": 1.3,
+  "time_budget": null,
+  "precision_floor": "upstream: DeepSpeed bf16 with fp32 master weights and AdamW state, TF32 on",
+  "pr_ready": "new torch; changes fall back on upstream torch 2.3; one commit per change; no new dependencies",
+  "gpus": "cards 0-1 workload and judge, card 2 the agent experiment card"
+ },
+ "deterministic_routing": "records and trajectories run torch.use_deterministic_algorithms(True, warn_only=False): flash / memory-efficient attention take their deterministic backward"
+}

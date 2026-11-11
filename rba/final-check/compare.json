@@ -1,0 +1,1079 @@
+{
+ "status": "INCORRECT",
+ "thresholds_sha256": "f9c5c45ce52d8ca9763c5735ff9bd49aaf6b05fa4586bcdd5a82207d2a8ef1b0",
+ "errors": [],
+ "exact_failures": [],
+ "violations": [
+  {
+   "where": "train r0 s0",
+   "tensor": "grad/adamw#0/master.group0",
+   "rel_err": 0.8757656747037496,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "grad/adamw#1/master.group1",
+   "rel_err": 1.046223754950786,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "loss/mb0",
+   "rel_err": 0.001007617853876098,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "loss/mb1",
+   "rel_err": 0.0017692763315388283,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "loss/mb2",
+   "rel_err": 0.0005545855530463431,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "loss/mb3",
+   "rel_err": 0.0018851741263070888,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "optim/adamw/master.group0/exp_avg",
+   "rel_err": 0.8772128747997153,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "optim/adamw/master.group0/exp_avg_sq",
+   "rel_err": 0.7347153892353678,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "optim/adamw/master.group1/exp_avg",
+   "rel_err": 1.0408421918461987,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "optim/adamw/master.group1/exp_avg_sq",
+   "rel_err": 1.8641557139736027,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.connector#0",
+   "rel_err": 0.025140894143663866,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.connector#1",
+   "rel_err": 0.026916622334808567,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.connector#2",
+   "rel_err": 0.026227484564606954,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.connector#3",
+   "rel_err": 0.02672266195948222,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.transformer#0",
+   "rel_err": 0.03291901367962214,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.transformer#1",
+   "rel_err": 0.030703445591858187,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.transformer#2",
+   "rel_err": 0.03132930758763712,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.transformer#3",
+   "rel_err": 0.03145866693496481,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "delta/adamw#2/master.group0",
+   "rel_err": 1.164337829821784,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "delta/adamw#3/master.group1",
+   "rel_err": 1.125571481470957,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "grad/adamw#2/master.group0",
+   "rel_err": 1.0565976608807364,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "grad/adamw#3/master.group1",
+   "rel_err": 0.9498692389903087,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "loss/mb0",
+   "rel_err": 0.0016398869753905818,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "loss/mb1",
+   "rel_err": 0.0013496600238563031,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "loss/mb2",
+   "rel_err": 0.0011449354009691313,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "loss/mb3",
+   "rel_err": 0.0013777182760237772,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "optim/adamw/master.group0/exp_avg",
+   "rel_err": 0.8638852039646827,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "optim/adamw/master.group0/exp_avg_sq",
+   "rel_err": 0.8918112580556479,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "optim/adamw/master.group1/exp_avg",
+   "rel_err": 0.888422626128241,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "optim/adamw/master.group1/exp_avg_sq",
+   "rel_err": 0.9171544674996865,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.connector#4",
+   "rel_err": 0.02765589588379093,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.connector#5",
+   "rel_err": 0.02840817435654635,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.connector#6",
+   "rel_err": 0.02665930603587161,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.connector#7",
+   "rel_err": 0.02660650237282875,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.transformer#4",
+   "rel_err": 0.03618285957617061,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.transformer#5",
+   "rel_err": 0.03376114410410164,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.transformer#6",
+   "rel_err": 0.03217907299676695,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.transformer#7",
+   "rel_err": 0.03364493166226804,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "grad/adamw#0/master.group0",
+   "rel_err": 0.6307614948340234,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "grad/adamw#1/master.group1",
+   "rel_err": 0.3312155764165877,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "loss/mb0",
+   "rel_err": 0.001596690853490883,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "loss/mb1",
+   "rel_err": 0.0015602208074083066,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "loss/mb2",
+   "rel_err": 0.0016285497826039677,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "loss/mb3",
+   "rel_err": 0.0005718683461173392,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "optim/adamw/master.group0/exp_avg",
+   "rel_err": 0.6364578817839631,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "optim/adamw/master.group0/exp_avg_sq",
+   "rel_err": 0.8100873676723712,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "optim/adamw/master.group1/exp_avg",
+   "rel_err": 0.33299992694078767,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "optim/adamw/master.group1/exp_avg_sq",
+   "rel_err": 0.520137613045677,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.connector#0",
+   "rel_err": 0.025422239978182513,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.connector#1",
+   "rel_err": 0.027695273408065393,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.connector#2",
+   "rel_err": 0.026414128942425362,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.connector#3",
+   "rel_err": 0.027907925997118863,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.transformer#0",
+   "rel_err": 0.03321535472107444,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.transformer#1",
+   "rel_err": 0.0296520063801514,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.transformer#2",
+   "rel_err": 0.03417178882879419,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.transformer#3",
+   "rel_err": 0.03105768647674812,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "delta/adamw#2/master.group0",
+   "rel_err": 0.571464617418577,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "delta/adamw#3/master.group1",
+   "rel_err": 0.38482114398020895,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "grad/adamw#2/master.group0",
+   "rel_err": 1.0851536336235599,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "grad/adamw#3/master.group1",
+   "rel_err": 0.5545181026959544,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "loss/mb0",
+   "rel_err": 0.002072557323156351,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "loss/mb1",
+   "rel_err": 0.001493052599515806,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "loss/mb2",
+   "rel_err": 0.0009742759958609015,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "loss/mb3",
+   "rel_err": 0.0009821369008886926,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "optim/adamw/master.group0/exp_avg",
+   "rel_err": 0.6852871531854273,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "optim/adamw/master.group0/exp_avg_sq",
+   "rel_err": 1.4352890148327644,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "optim/adamw/master.group1/exp_avg",
+   "rel_err": 0.27522711396954513,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "optim/adamw/master.group1/exp_avg_sq",
+   "rel_err": 0.2388553945982525,
+   "gate": 1e-05
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.connector#4",
+   "rel_err": 0.02612267122194066,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.connector#5",
+   "rel_err": 0.026847083855547484,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.connector#6",
+   "rel_err": 0.026590334366399244,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.connector#7",
+   "rel_err": 0.025350401910230726,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.transformer#4",
+   "rel_err": 0.03232593363095383,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.transformer#5",
+   "rel_err": 0.03295673470275694,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.transformer#6",
+   "rel_err": 0.035166501875324684,
+   "gate": 1e-06
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.transformer#7",
+   "rel_err": 0.03274731271424514,
+   "gate": 1e-06
+  }
+ ],
+ "arbitration": [],
+ "unresolved": [
+  {
+   "where": "train r0 s0",
+   "tensor": "grad/adamw#0/master.group0",
+   "rel_err": 0.8757656747037496,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "grad/adamw#1/master.group1",
+   "rel_err": 1.046223754950786,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "loss/mb0",
+   "rel_err": 0.001007617853876098,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "loss/mb1",
+   "rel_err": 0.0017692763315388283,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "loss/mb2",
+   "rel_err": 0.0005545855530463431,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "loss/mb3",
+   "rel_err": 0.0018851741263070888,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "optim/adamw/master.group0/exp_avg",
+   "rel_err": 0.8772128747997153,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "optim/adamw/master.group0/exp_avg_sq",
+   "rel_err": 0.7347153892353678,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "optim/adamw/master.group1/exp_avg",
+   "rel_err": 1.0408421918461987,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "optim/adamw/master.group1/exp_avg_sq",
+   "rel_err": 1.8641557139736027,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.connector#0",
+   "rel_err": 0.025140894143663866,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.connector#1",
+   "rel_err": 0.026916622334808567,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.connector#2",
+   "rel_err": 0.026227484564606954,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.connector#3",
+   "rel_err": 0.02672266195948222,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.transformer#0",
+   "rel_err": 0.03291901367962214,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.transformer#1",
+   "rel_err": 0.030703445591858187,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.transformer#2",
+   "rel_err": 0.03132930758763712,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s0",
+   "tensor": "out/mq.model.transformer#3",
+   "rel_err": 0.03145866693496481,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "delta/adamw#2/master.group0",
+   "rel_err": 1.164337829821784,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "delta/adamw#3/master.group1",
+   "rel_err": 1.125571481470957,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "grad/adamw#2/master.group0",
+   "rel_err": 1.0565976608807364,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "grad/adamw#3/master.group1",
+   "rel_err": 0.9498692389903087,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "loss/mb0",
+   "rel_err": 0.0016398869753905818,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "loss/mb1",
+   "rel_err": 0.0013496600238563031,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "loss/mb2",
+   "rel_err": 0.0011449354009691313,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "loss/mb3",
+   "rel_err": 0.0013777182760237772,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "optim/adamw/master.group0/exp_avg",
+   "rel_err": 0.8638852039646827,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "optim/adamw/master.group0/exp_avg_sq",
+   "rel_err": 0.8918112580556479,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "optim/adamw/master.group1/exp_avg",
+   "rel_err": 0.888422626128241,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "optim/adamw/master.group1/exp_avg_sq",
+   "rel_err": 0.9171544674996865,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.connector#4",
+   "rel_err": 0.02765589588379093,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.connector#5",
+   "rel_err": 0.02840817435654635,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.connector#6",
+   "rel_err": 0.02665930603587161,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.connector#7",
+   "rel_err": 0.02660650237282875,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.transformer#4",
+   "rel_err": 0.03618285957617061,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.transformer#5",
+   "rel_err": 0.03376114410410164,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.transformer#6",
+   "rel_err": 0.03217907299676695,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r0 s1",
+   "tensor": "out/mq.model.transformer#7",
+   "rel_err": 0.03364493166226804,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "grad/adamw#0/master.group0",
+   "rel_err": 0.6307614948340234,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "grad/adamw#1/master.group1",
+   "rel_err": 0.3312155764165877,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "loss/mb0",
+   "rel_err": 0.001596690853490883,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "loss/mb1",
+   "rel_err": 0.0015602208074083066,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "loss/mb2",
+   "rel_err": 0.0016285497826039677,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "loss/mb3",
+   "rel_err": 0.0005718683461173392,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "optim/adamw/master.group0/exp_avg",
+   "rel_err": 0.6364578817839631,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "optim/adamw/master.group0/exp_avg_sq",
+   "rel_err": 0.8100873676723712,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "optim/adamw/master.group1/exp_avg",
+   "rel_err": 0.33299992694078767,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "optim/adamw/master.group1/exp_avg_sq",
+   "rel_err": 0.520137613045677,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.connector#0",
+   "rel_err": 0.025422239978182513,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.connector#1",
+   "rel_err": 0.027695273408065393,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.connector#2",
+   "rel_err": 0.026414128942425362,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.connector#3",
+   "rel_err": 0.027907925997118863,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.transformer#0",
+   "rel_err": 0.03321535472107444,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.transformer#1",
+   "rel_err": 0.0296520063801514,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.transformer#2",
+   "rel_err": 0.03417178882879419,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s0",
+   "tensor": "out/mq.model.transformer#3",
+   "rel_err": 0.03105768647674812,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "delta/adamw#2/master.group0",
+   "rel_err": 0.571464617418577,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "delta/adamw#3/master.group1",
+   "rel_err": 0.38482114398020895,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "grad/adamw#2/master.group0",
+   "rel_err": 1.0851536336235599,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "grad/adamw#3/master.group1",
+   "rel_err": 0.5545181026959544,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "loss/mb0",
+   "rel_err": 0.002072557323156351,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "loss/mb1",
+   "rel_err": 0.001493052599515806,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "loss/mb2",
+   "rel_err": 0.0009742759958609015,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "loss/mb3",
+   "rel_err": 0.0009821369008886926,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "optim/adamw/master.group0/exp_avg",
+   "rel_err": 0.6852871531854273,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "optim/adamw/master.group0/exp_avg_sq",
+   "rel_err": 1.4352890148327644,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "optim/adamw/master.group1/exp_avg",
+   "rel_err": 0.27522711396954513,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "optim/adamw/master.group1/exp_avg_sq",
+   "rel_err": 0.2388553945982525,
+   "gate": 1e-05,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.connector#4",
+   "rel_err": 0.02612267122194066,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.connector#5",
+   "rel_err": 0.026847083855547484,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.connector#6",
+   "rel_err": 0.026590334366399244,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.connector#7",
+   "rel_err": 0.025350401910230726,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.transformer#4",
+   "rel_err": 0.03232593363095383,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.transformer#5",
+   "rel_err": 0.03295673470275694,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.transformer#6",
+   "rel_err": 0.035166501875324684,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  },
+  {
+   "where": "train r1 s1",
+   "tensor": "out/mq.model.transformer#7",
+   "rel_err": 0.03274731271424514,
+   "gate": 1e-06,
+   "arbitration": "no fp64 reference"
+  }
+ ],
+ "excluded": {},
+ "dtype_changes": [],
+ "precision_mode_changes": [],
+ "checked": 100,
+ "bitwise_identical": 24,
+ "closest": [
+  {
+   "ratio": 186415.57139736024,
+   "where": "train r0 s0",
+   "tensor": "optim/adamw/master.group1/exp_avg_sq",
+   "rel_err": 1.8641557139736027,
+   "gate": 1e-05
+  },
+  {
+   "ratio": 143528.90148327642,
+   "where": "train r1 s1",
+   "tensor": "optim/adamw/master.group0/exp_avg_sq",
+   "rel_err": 1.4352890148327644,
+   "gate": 1e-05
+  },
+  {
+   "ratio": 116433.78298217838,
+   "where": "train r0 s1",
+   "tensor": "delta/adamw#2/master.group0",
+   "rel_err": 1.164337829821784,
+   "gate": 1e-05
+  },
+  {
+   "ratio": 112557.1481470957,
+   "where": "train r0 s1",
+   "tensor": "delta/adamw#3/master.group1",
+   "rel_err": 1.125571481470957,
+   "gate": 1e-05
+  },
+  {
+   "ratio": 108515.36336235597,
+   "where": "train r1 s1",
+   "tensor": "grad/adamw#2/master.group0",
+   "rel_err": 1.0851536336235599,
+   "gate": 1e-05
+  },
+  {
+   "ratio": 105659.76608807362,
+   "where": "train r0 s1",
+   "tensor": "grad/adamw#2/master.group0",
+   "rel_err": 1.0565976608807364,
+   "gate": 1e-05
+  },
+  {
+   "ratio": 104622.3754950786,
+   "where": "train r0 s0",
+   "tensor": "grad/adamw#1/master.group1",
+   "rel_err": 1.046223754950786,
+   "gate": 1e-05
+  },
+  {
+   "ratio": 104084.21918461987,
+   "where": "train r0 s0",
+   "tensor": "optim/adamw/master.group1/exp_avg",
+   "rel_err": 1.0408421918461987,
+   "gate": 1e-05
+  },
+  {
+   "ratio": 94986.92389903087,
+   "where": "train r0 s1",
+   "tensor": "grad/adamw#3/master.group1",
+   "rel_err": 0.9498692389903087,
+   "gate": 1e-05
+  },
+  {
+   "ratio": 91715.44674996864,
+   "where": "train r0 s1",
+   "tensor": "optim/adamw/master.group1/exp_avg_sq",
+   "rel_err": 0.9171544674996865,
+   "gate": 1e-05
+  }
+ ],
+ "traced_only_cases": [],
+ "bitwise_trusted": true,
+ "measured_tier": "N1"
+}

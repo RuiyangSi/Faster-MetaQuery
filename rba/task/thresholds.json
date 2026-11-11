@@ -1,0 +1,517 @@
+{
+ "gates": {
+  "train|r0|s0|buffer/mq.model.connector.0.rotary_emb.inv_freq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|buffer/mq.model.mllm_backbone.language_model.model.rotary_emb.inv_freq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|buffer/mq.model.mllm_backbone.vision_tower.vision_model.embeddings.position_ids": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|delta/adamw#0/master.group0": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|delta/adamw#1/master.group1": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|grad/adamw#0/master.group0": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|grad/adamw#1/master.group1": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|loss/mb0": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|loss/mb1": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|loss/mb2": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|loss/mb3": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|optim/adamw/master.group0/exp_avg": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|optim/adamw/master.group0/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|optim/adamw/master.group0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|optim/adamw/master.group1/exp_avg": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|optim/adamw/master.group1/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|optim/adamw/master.group1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|out/mq.model.connector#0": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|out/mq.model.connector#1": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|out/mq.model.connector#2": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|out/mq.model.connector#3": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|out/mq.model.transformer#0": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|out/mq.model.transformer#1": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|out/mq.model.transformer#2": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s0|out/mq.model.transformer#3": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|buffer/mq.model.connector.0.rotary_emb.inv_freq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|buffer/mq.model.mllm_backbone.language_model.model.rotary_emb.inv_freq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|buffer/mq.model.mllm_backbone.vision_tower.vision_model.embeddings.position_ids": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|delta/adamw#2/master.group0": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|delta/adamw#3/master.group1": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|grad/adamw#2/master.group0": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|grad/adamw#3/master.group1": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|loss/mb0": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|loss/mb1": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|loss/mb2": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|loss/mb3": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|optim/adamw/master.group0/exp_avg": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|optim/adamw/master.group0/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|optim/adamw/master.group0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|optim/adamw/master.group1/exp_avg": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|optim/adamw/master.group1/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|optim/adamw/master.group1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|out/mq.model.connector#4": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|out/mq.model.connector#5": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|out/mq.model.connector#6": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|out/mq.model.connector#7": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|out/mq.model.transformer#4": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|out/mq.model.transformer#5": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|out/mq.model.transformer#6": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r0|s1|out/mq.model.transformer#7": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|buffer/mq.model.connector.0.rotary_emb.inv_freq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|buffer/mq.model.mllm_backbone.language_model.model.rotary_emb.inv_freq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|buffer/mq.model.mllm_backbone.vision_tower.vision_model.embeddings.position_ids": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|delta/adamw#0/master.group0": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|delta/adamw#1/master.group1": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|grad/adamw#0/master.group0": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|grad/adamw#1/master.group1": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|loss/mb0": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|loss/mb1": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|loss/mb2": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|loss/mb3": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|optim/adamw/master.group0/exp_avg": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|optim/adamw/master.group0/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|optim/adamw/master.group0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|optim/adamw/master.group1/exp_avg": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|optim/adamw/master.group1/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|optim/adamw/master.group1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|out/mq.model.connector#0": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|out/mq.model.connector#1": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|out/mq.model.connector#2": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|out/mq.model.connector#3": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|out/mq.model.transformer#0": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|out/mq.model.transformer#1": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|out/mq.model.transformer#2": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s0|out/mq.model.transformer#3": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|buffer/mq.model.connector.0.rotary_emb.inv_freq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|buffer/mq.model.mllm_backbone.language_model.model.rotary_emb.inv_freq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|buffer/mq.model.mllm_backbone.vision_tower.vision_model.embeddings.position_ids": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|delta/adamw#2/master.group0": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|delta/adamw#3/master.group1": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|grad/adamw#2/master.group0": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|grad/adamw#3/master.group1": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|loss/mb0": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|loss/mb1": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|loss/mb2": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|loss/mb3": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|optim/adamw/master.group0/exp_avg": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|optim/adamw/master.group0/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|optim/adamw/master.group0/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|optim/adamw/master.group1/exp_avg": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|optim/adamw/master.group1/exp_avg_sq": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|optim/adamw/master.group1/step": {
+   "env": 0.0,
+   "gate": 1e-05,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|out/mq.model.connector#4": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|out/mq.model.connector#5": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|out/mq.model.connector#6": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|out/mq.model.connector#7": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|out/mq.model.transformer#4": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|out/mq.model.transformer#5": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|out/mq.model.transformer#6": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  },
+  "train|r1|s1|out/mq.model.transformer#7": {
+   "env": 0.0,
+   "gate": 1e-06,
+   "pooled_env": 0.0
+  }
+ },
+ "meta": {
+  "floor_bwd": 1e-05,
+  "floor_fwd": 1e-06,
+  "golden": null,
+  "k_bwd": 3.0,
+  "k_fwd": 2.0,
+  "pooling": "tensor family (call indices dropped) x all cases and ranks x steps up to this one",
+  "reference": "task/records/ref",
+  "variants": [
+   "task/records/ref2"
+  ]
+ },
+ "ref_to_fp64": {}
+}

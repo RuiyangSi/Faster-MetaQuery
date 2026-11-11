@@ -1,0 +1,384 @@
+{
+ "status": "PASS",
+ "tree": "$WORK/metaquery/ws/metaquery",
+ "config": "switch.json",
+ "environment": {
+  "TRITON_PTXAS_PATH": "/usr/local/cuda/bin/ptxas"
+ },
+ "final": true,
+ "n1": false,
+ "quick": false,
+ "skip_timing": false,
+ "correctness": {
+  "stage": "statistical",
+  "measured_tier": "N1",
+  "numerics": {
+   "status": "INCORRECT",
+   "measured_tier": "N1",
+   "report": "$WORK/metaquery/ws/runs/clawo-final/1110_074600/compare.json",
+   "errors": 0,
+   "exact_failures": [],
+   "bitwise": false,
+   "summary": {
+    "thresholds_sha256": "f9c5c45ce52d8ca9763c5735ff9bd49aaf6b05fa4586bcdd5a82207d2a8ef1b0",
+    "errors": 0,
+    "exact_failures": 0,
+    "violations": 76,
+    "arbitration": 0,
+    "unresolved": 76,
+    "excluded": 0,
+    "dtype_changes": 0,
+    "precision_mode_changes": 0,
+    "checked": 100,
+    "bitwise_identical": 24,
+    "closest": 10,
+    "traced_only_cases": 0,
+    "bitwise_trusted": true
+   }
+  },
+  "trajectory": {
+   "seeds": [
+    1
+   ],
+   "sigma_k": 3.0,
+   "endpoints": {
+    "loss_early": {
+     "state": "within",
+     "mean": -0.0003200136125087738,
+     "sigma_seed": 0.0008847228067348513,
+     "bound": 0.002654168420204554,
+     "mean_in_sigma": -0.3617105946322472,
+     "diffs": [
+      -0.0003200136125087738
+     ]
+    },
+    "loss_late": {
+     "state": "within",
+     "mean": -0.000320944190025263,
+     "sigma_seed": 0.0008985510319472321,
+     "bound": 0.0026956530958416962,
+     "mean_in_sigma": -0.3571797022254275,
+     "diffs": [
+      -0.000320944190025263
+     ]
+    },
+    "update_mid": {
+     "state": "within",
+     "mean": 2.558791720730403e-08,
+     "sigma_seed": 2.1367778547528075e-07,
+     "bound": 6.410333564258423e-07,
+     "mean_in_sigma": 0.11975001121613627,
+     "diffs": [
+      2.558791720730403e-08
+     ]
+    },
+    "update_late": {
+     "state": "within",
+     "mean": 9.145850299317442e-10,
+     "sigma_seed": 6.058785898095866e-08,
+     "bound": 1.81763576942876e-07,
+     "mean_in_sigma": 0.015095186483139744,
+     "diffs": [
+      9.145850299317442e-10
+     ]
+    },
+    "utop_first": {
+     "state": "within",
+     "mean": -5.661604518536478e-11,
+     "sigma_seed": 1.9293972829585205e-08,
+     "bound": 5.7881918488755615e-08,
+     "mean_in_sigma": -0.0029343902204811987,
+     "diffs": [
+      -5.661604518536478e-11
+     ]
+    },
+    "utop_mid": {
+     "state": "within",
+     "mean": 8.383412932743708e-08,
+     "sigma_seed": 1.9690978015925813e-07,
+     "bound": 5.907293404777744e-07,
+     "mean_in_sigma": 0.42574893567822325,
+     "diffs": [
+      8.383412932743708e-08
+     ]
+    },
+    "utop_late": {
+     "state": "within",
+     "mean": -2.1587720766547305e-08,
+     "sigma_seed": 8.20884505002447e-08,
+     "bound": 2.4626535150073413e-07,
+     "mean_in_sigma": -0.26298121885590897,
+     "diffs": [
+      -2.1587720766547305e-08
+     ]
+    }
+   },
+   "verdict": "equivalent",
+   "report": "$WORK/metaquery/ws/runs/clawo-final/1110_074600/traj_report.json"
+  },
+  "passed": true,
+  "verdict": "equivalent"
+ },
+ "performance": {
+  "mode": "final check: reference -> candidate -> reference",
+  "reference_s_per_iteration": 4.8383,
+  "candidate_s_per_iteration": 2.2663,
+  "speedup": 2.1348,
+  "reference_spread": 0.0035,
+  "frozen_reference_s_per_iteration": 4.8339,
+  "runs": {
+   "ref_a": {
+    "status": "ok",
+    "problems": [],
+    "window_s": [
+     48.382,
+     48.214
+    ],
+    "total_s": 96.596,
+    "iterations_timed": 20,
+    "s_per_iteration": 4.8298,
+    "peak_memory_allocated_gib": 51.0,
+    "peak_memory_reserved_gib": 62.15,
+    "startup_to_first_iteration_s": 159.6,
+    "process_wall_s": 282.0,
+    "window_ratio": 1.0035,
+    "window_ratio_vs_frozen": -0.0003,
+    "run_status": "ok",
+    "wall_s": 282.0,
+    "fingerprint": {
+     "argv": [
+      "torchrun --nproc-per-node=2",
+      "timing.py",
+      "--warmup",
+      "5",
+      "--window",
+      "10",
+      "--repeats",
+      "2",
+      "--",
+      "--run_name",
+      "rba",
+      "--config_file",
+      "llavaov0p5_sana.yaml",
+      "--base_dir",
+      "<scratch>",
+      "--gradient_accumulation_steps",
+      "4"
+     ],
+     "candidate_environment": {},
+     "math_mode": "default",
+     "gpus": [
+      [
+       0,
+       "GPU-0"
+      ],
+      [
+       1,
+       "GPU-1"
+      ]
+     ],
+     "compile_cache": "cold (fresh per run)",
+     "instrumentation": "none",
+     "timing_plan": [
+      5,
+      10,
+      2
+     ],
+     "versions": {
+      "python": "3.11.18",
+      "torch": "2.9.1+cu130",
+      "triton": "3.5.1",
+      "diffusers": "0.35.2",
+      "transformers": "4.49.0",
+      "accelerate": "1.7.0",
+      "deepspeed": "0.17.1",
+      "datasets": "2.21.0"
+     }
+    },
+    "log": "$WORK/metaquery/ws/runs/clawo-final/1110_074600/timing_ref_a.log"
+   },
+   "cand": {
+    "status": "ok",
+    "problems": [],
+    "window_s": [
+     22.594,
+     22.733
+    ],
+    "total_s": 45.327,
+    "iterations_timed": 20,
+    "s_per_iteration": 2.2663,
+    "peak_memory_allocated_gib": 35.0,
+    "peak_memory_reserved_gib": 42.02,
+    "startup_to_first_iteration_s": 248.0,
+    "process_wall_s": 310.5,
+    "window_ratio": 0.9939,
+    "window_ratio_vs_frozen": -0.0099,
+    "run_status": "ok",
+    "wall_s": 310.5,
+    "fingerprint": {
+     "argv": [
+      "torchrun --nproc-per-node=2",
+      "timing.py",
+      "--warmup",
+      "5",
+      "--window",
+      "10",
+      "--repeats",
+      "2",
+      "--",
+      "--run_name",
+      "rba",
+      "--config_file",
+      "llavaov0p5_sana.yaml",
+      "--base_dir",
+      "<scratch>",
+      "--gradient_accumulation_steps",
+      "4"
+     ],
+     "candidate_environment": {
+      "TRITON_PTXAS_PATH": "/usr/local/cuda/bin/ptxas"
+     },
+     "math_mode": "default",
+     "gpus": [
+      [
+       0,
+       "GPU-0"
+      ],
+      [
+       1,
+       "GPU-1"
+      ]
+     ],
+     "compile_cache": "cold (fresh per run)",
+     "instrumentation": "none",
+     "timing_plan": [
+      5,
+      10,
+      2
+     ],
+     "versions": {
+      "python": "3.11.18",
+      "torch": "2.9.1+cu130",
+      "triton": "3.5.1",
+      "diffusers": "0.35.2",
+      "transformers": "4.49.0",
+      "accelerate": "1.7.0",
+      "deepspeed": "0.17.1",
+      "datasets": "2.21.0"
+     }
+    },
+    "log": "$WORK/metaquery/ws/runs/clawo-final/1110_074600/timing_cand.log"
+   },
+   "ref_b": {
+    "status": "ok",
+    "problems": [],
+    "window_s": [
+     48.508,
+     48.427
+    ],
+    "total_s": 96.936,
+    "iterations_timed": 20,
+    "s_per_iteration": 4.8468,
+    "peak_memory_allocated_gib": 51.0,
+    "peak_memory_reserved_gib": 62.15,
+    "startup_to_first_iteration_s": 203.3,
+    "process_wall_s": 327.6,
+    "window_ratio": 1.0017,
+    "window_ratio_vs_frozen": -0.0021,
+    "run_status": "ok",
+    "wall_s": 327.6,
+    "fingerprint": {
+     "argv": [
+      "torchrun --nproc-per-node=2",
+      "timing.py",
+      "--warmup",
+      "5",
+      "--window",
+      "10",
+      "--repeats",
+      "2",
+      "--",
+      "--run_name",
+      "rba",
+      "--config_file",
+      "llavaov0p5_sana.yaml",
+      "--base_dir",
+      "<scratch>",
+      "--gradient_accumulation_steps",
+      "4"
+     ],
+     "candidate_environment": {},
+     "math_mode": "default",
+     "gpus": [
+      [
+       0,
+       "GPU-0"
+      ],
+      [
+       1,
+       "GPU-1"
+      ]
+     ],
+     "compile_cache": "cold (fresh per run)",
+     "instrumentation": "none",
+     "timing_plan": [
+      5,
+      10,
+      2
+     ],
+     "versions": {
+      "python": "3.11.18",
+      "torch": "2.9.1+cu130",
+      "triton": "3.5.1",
+      "diffusers": "0.35.2",
+      "transformers": "4.49.0",
+      "accelerate": "1.7.0",
+      "deepspeed": "0.17.1",
+      "datasets": "2.21.0"
+     }
+    },
+    "log": "$WORK/metaquery/ws/runs/clawo-final/1110_074600/timing_ref_b.log"
+   }
+  },
+  "fingerprint_diffs": {
+   "cand": [],
+   "ref_b": []
+  },
+  "reference_pair_window_spread": [
+   0.0026,
+   0.0044
+  ],
+  "problems": [],
+  "benefit": {
+   "speedup": 2.1348,
+   "speedup_bar": 1.02,
+   "peak_memory_allocated_gib": 35.0,
+   "reference_peak_memory_allocated_gib": 51.0,
+   "passed": true
+  }
+ },
+ "source_digest": "9c9387095eefbdd55fab85ac087a87b01a770015f1ffae6d26426fd12d076eae",
+ "inputs": [
+  {
+   "when": "start",
+   "ok": true,
+   "mismatches": {},
+   "checked": 56,
+   "seconds": 0.3
+  },
+  {
+   "when": "end",
+   "ok": true,
+   "mismatches": {},
+   "checked": 56,
+   "seconds": 2.6
+  }
+ ],
+ "cost": {
+  "gpu_hours": 1.2,
+  "gpu_runs": 6,
+  "method": "GPU lock hold time x 2 cards (startup, warmup and failed runs included)"
+ },
+ "evaluator_sha256": "5ab6e15ec97ba589419e4bff21b20c4ce0667a6fd6c20cf3960c46f175113180",
+ "finished": "2026-11-10T08:22:08"
+}

@@ -1,0 +1,123 @@
+{
+ "total_s": 96.678,
+ "runs_total_s": [
+  96.434,
+  96.637,
+  96.963
+ ],
+ "spread": 0.0055,
+ "s_per_iteration": 4.8339,
+ "window_s": [
+  48.432,
+  48.246
+ ],
+ "window_ratio": 1.0038,
+ "peak_memory_allocated_gib": 51.0,
+ "fingerprint": {
+  "argv": [
+   "torchrun --nproc-per-node=2",
+   "timing.py",
+   "--warmup",
+   "5",
+   "--window",
+   "10",
+   "--repeats",
+   "2",
+   "--",
+   "--run_name",
+   "rba",
+   "--config_file",
+   "llavaov0p5_sana.yaml",
+   "--base_dir",
+   "<scratch>",
+   "--gradient_accumulation_steps",
+   "4"
+  ],
+  "candidate_environment": {},
+  "math_mode": "default",
+  "gpus": [
+   [
+    0,
+    "GPU-0"
+   ],
+   [
+    1,
+    "GPU-1"
+   ]
+  ],
+  "compile_cache": "cold (fresh per run)",
+  "instrumentation": "none",
+  "timing_plan": [
+   5,
+   10,
+   2
+  ],
+  "versions": {
+   "python": "3.11.18",
+   "torch": "2.9.1+cu130",
+   "triton": "3.5.1",
+   "diffusers": "0.35.2",
+   "transformers": "4.49.0",
+   "accelerate": "1.7.0",
+   "deepspeed": "0.17.1",
+   "datasets": "2.21.0"
+  }
+ },
+ "rng_fingerprints": {
+  "0": [
+   "69af8f4bcdc8336c",
+   "e8edfc53a845c978",
+   "46e324813a84a382",
+   "381082cb209fb8c4",
+   "25564e3612c2174f",
+   "ced64e5eacfa04ba",
+   "aafe846b9faf4a7f",
+   "2f03305d06f983a9",
+   "9df07f57db1407a7",
+   "677ea3ecf16c4ff4",
+   "b5b323a81a747ecc",
+   "afb955d9c6704731",
+   "359a4f91974bba77",
+   "0c93f204508cb67e",
+   "5231e249cca35f3f",
+   "d69c09379d6da286",
+   "f9082c68c525d425",
+   "aca9b4398341a3e8",
+   "aef3fa64ff04338c",
+   "52c8fb2e11f22615",
+   "8436dde5068da2eb",
+   "6a969c07d083e7dc",
+   "0bcee7f583d6a5d9",
+   "4a68fb7ef7dbb87a",
+   "7b0c9b32b6cc87bb"
+  ],
+  "1": [
+   "69af8f4bcdc8336c",
+   "e8edfc53a845c978",
+   "46e324813a84a382",
+   "381082cb209fb8c4",
+   "25564e3612c2174f",
+   "ced64e5eacfa04ba",
+   "aafe846b9faf4a7f",
+   "2f03305d06f983a9",
+   "9df07f57db1407a7",
+   "677ea3ecf16c4ff4",
+   "b5b323a81a747ecc",
+   "afb955d9c6704731",
+   "359a4f91974bba77",
+   "0c93f204508cb67e",
+   "5231e249cca35f3f",
+   "d69c09379d6da286",
+   "f9082c68c525d425",
+   "aca9b4398341a3e8",
+   "aef3fa64ff04338c",
+   "52c8fb2e11f22615",
+   "8436dde5068da2eb",
+   "6a969c07d083e7dc",
+   "0bcee7f583d6a5d9",
+   "4a68fb7ef7dbb87a",
+   "7b0c9b32b6cc87bb"
+  ]
+ },
+ "source": "$WORK/metaquery/ws/runs/formulate/baseline/baseline.json"
+}

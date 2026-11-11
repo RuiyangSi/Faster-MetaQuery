@@ -1,0 +1,68 @@
+{
+ "case": {
+  "steps": 200,
+  "phase": "train",
+  "schedule": {
+   "warmup_steps": 20,
+   "max_steps": 200
+  }
+ },
+ "endpoints": [
+  {
+   "name": "loss_early",
+   "loss": "loss",
+   "steps": [
+    40,
+    80
+   ]
+  },
+  {
+   "name": "loss_late",
+   "loss": "loss",
+   "steps": [
+    150,
+    200
+   ]
+  },
+  {
+   "name": "update_mid",
+   "loss": "update_absmean",
+   "steps": [
+    100,
+    120
+   ]
+  },
+  {
+   "name": "update_late",
+   "loss": "update_absmean",
+   "steps": [
+    180,
+    200
+   ]
+  },
+  {
+   "name": "utop_first",
+   "loss": "update_top1pct",
+   "steps": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "utop_mid",
+   "loss": "update_top1pct",
+   "steps": [
+    100,
+    120
+   ]
+  },
+  {
+   "name": "utop_late",
+   "loss": "update_top1pct",
+   "steps": [
+    180,
+    200
+   ]
+  }
+ ]
+}
